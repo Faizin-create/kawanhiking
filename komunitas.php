@@ -218,7 +218,7 @@ include 'includes/header.php';
                     <h1>Trip Komunitas</h1>
                     <p>Trip yang dibuat oleh sesama pendaki, cari trip yang cocok, lalu gabung. Atau buat trip sendiri dan ajak teman baru.</p>
                 </div>
-                <a href="buat-trip.php" class="btn">Buat trip baru</a>
+                <a href="trip.html" class="btn">Buat trip baru</a>
             </div>
 
             <form method="get" action="komunitas.php" class="filter">
