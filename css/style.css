@@ -154,6 +154,24 @@ main {
     cursor: pointer;
     transition: .4s;
 }
+
+.ulasan-pil {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 14px;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 50px;
+    background: rgba(255, 255, 255, .16);
+    color: #fff;
+    border: 2px solid rgba(255, 255, 255, .8);
+    text-decoration: none;
+    transition: background .3s, color .3s;
+}
+.ulasan-pil:hover {
+    background: rgba(255, 255, 255, .3);
+    color: #fff;
+}
 .btn:hover { 
     background: transparent; 
     color: #162938; 

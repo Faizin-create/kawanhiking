@@ -42,6 +42,12 @@
     border-color: rgba(255, 255, 255, .8);
     color: #fff;
 }
+.harga-ulasan {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
 .kartu-isi .btn:hover { 
     background: rgba(255, 255, 255, .3); 
     color: #fff; 
