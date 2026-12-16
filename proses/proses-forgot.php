@@ -3,22 +3,28 @@ session_start();
 require_once __DIR__ . '/../includes/koneksi.php';
 mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
 
+// Hanya terima request POST
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     header('Location: ../forgot-password.php');
     exit;
 }
 
+// Ambil dan cek format email
 $email = trim($_POST['email'] ?? '');
+
 if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
     header('Location: ../forgot-password.php?status=gagal');
     exit;
 }
 
 try {
+    // Cari user berdasarkan email
     $cek = mysqli_prepare($koneksi, "SELECT id FROM users WHERE email = ? LIMIT 1");
     mysqli_stmt_bind_param($cek, 's', $email);
     mysqli_stmt_execute($cek);
-    $user = mysqli_fetch_assoc(mysqli_stmt_get_result($cek));
+
+    $hasil = mysqli_stmt_get_result($cek);
+    $user  = mysqli_fetch_assoc($hasil);
     mysqli_stmt_close($cek);
 
     if ($user) {
@@ -26,6 +32,7 @@ try {
         $token      = bin2hex(random_bytes(32));
         $token_hash = hash('sha256', $token);
 
+        // Simpan hash token dan masa berlakunya (1 jam)
         $upd = mysqli_prepare(
             $koneksi,
             "UPDATE users SET reset_token = ?, reset_expired = DATE_ADD(NOW(), INTERVAL 1 HOUR) WHERE id = ?"

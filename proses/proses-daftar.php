@@ -1,6 +1,7 @@
 <?php
 session_start();
 
+// Kalau belum login, arahkan ke halaman login
 if (!isset($_SESSION['user_id'])) {
     header('Location: ../login.php?status=harus_login');
     exit;
@@ -11,6 +12,7 @@ require_once __DIR__ . '/../includes/koneksi.php';   // menyediakan variabel $ko
 // Agar error mysqli dilempar sebagai exception (bisa ditangkap try/catch)
 mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
 
+// Fungsi untuk kembali ke form pendaftaran dengan status gagal
 function gagal(): void
 {
     header('Location: ../daftar-trip.php?status=gagal');
@@ -46,11 +48,12 @@ $jumlah_peserta    = (int) ($_POST['jumlah_peserta'] ?? 0);
 $catatan           = trim($_POST['catatan'] ?? '');
 $setuju            = isset($_POST['setuju']);
 
-// Validasi sisi server
-$tgl = DateTime::createFromFormat('Y-m-d', $tanggal_berangkat);
+// Cek tanggal: formatnya harus Y-m-d dan benar-benar ada di kalender
+$tgl       = DateTime::createFromFormat('Y-m-d', $tanggal_berangkat);
 $tgl_valid = $tgl && $tgl->format('Y-m-d') === $tanggal_berangkat;
 $hari_ini  = new DateTime('today');
 
+// Validasi sisi server
 if (
     $nama_lengkap === '' || mb_strlen($nama_lengkap) > 100 ||
     !filter_var($email, FILTER_VALIDATE_EMAIL) || mb_strlen($email) > 100 ||
@@ -101,6 +104,7 @@ try {
     gagal();
 }
 
+// Tutup koneksi, lalu arahkan kembali ke form
 mysqli_close($koneksi);
 header('Location: ../daftar-trip.php?status=sukses');
 exit;

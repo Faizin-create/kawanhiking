@@ -8,82 +8,89 @@
     <link rel="stylesheet" href="css/trip.css">
 </head>
 <body>
-    <header>
-        <div class="brand">
-            <img src="aset/logo.png" alt="Logo Kawan Hiking" class="logo-img">
-            <h2 class="logo">Kawan Hiking</h2>
-        </div>
-        <button class="menu-toggle" aria-label="Buka menu" aria-expanded="false">&#9776;</button>
-        <nav class="navigation">
-            <a href="index.html">Beranda</a>
-            <a href="trip.html" class="aktif">Trip</a>
-            <a href="komunitas.php">Komunitas</a>
-            <a href="info-gunung.html">Info Gunung</a>
-            <a href="tentang.html">Tentang</a>
-            <a href="login.php" class="btnlogin-popup">Login</a>
-        </nav>
-    </header>
+<header>
+    <div class="brand">
+        <img src="aset/logo.png" alt="Logo Kawan Hiking" class="logo-img">
+        <h2 class="logo">Kawan Hiking</h2>
+    </div>
 
-    <main>
-        <section class="panel">
-            <div class="detail-atas">
-                <img id="foto-gunung" src="aset/prau.jpg" alt="Foto gunung">
-                <div>
-                    <h1 id="nama-gunung">Open Trip Gunung Prau</h1>
-                    <p id="deskripsi">Jalur relatif singkat dengan sabana luas dan pemandangan matahari terbit.</p>
-                    <ul class="info-list">
-                        <li><span>Lokasi</span><span id="lokasi">Dieng, Wonosobo</span></li>
-                        <li><span>Ketinggian</span><span id="tinggi">2.565 mdpl</span></li>
-                        <li><span>Durasi</span><span>1 hari</span></li>
-                        <li><span>Harga</span><span id="harga">Rp 150.000</span></li>
-                    </ul>
-                    <a href="daftar-trip.php" class="btn">Daftar sekarang</a>
-                </div>
+    <button class="menu-toggle" aria-label="Buka menu" aria-expanded="false">&#9776;</button>
+
+    <nav class="navigation">
+        <a href="index.html">Beranda</a>
+        <a href="trip.html" class="aktif">Trip</a>
+        <a href="komunitas.php">Komunitas</a>
+        <a href="info-gunung.html">Info Gunung</a>
+        <a href="tentang.html">Tentang</a>
+        <a href="login.php" class="btnlogin-popup">Login</a>
+    </nav>
+</header>
+
+<main>
+    <section class="panel">
+        <div class="detail-atas">
+            <img id="foto-gunung" src="aset/prau.jpg" alt="Foto gunung">
+
+            <div>
+                <h1 id="nama-gunung">Open Trip Gunung Prau</h1>
+                <p id="deskripsi">Jalur relatif singkat dengan sabana luas dan pemandangan matahari terbit.</p>
+
+                <ul class="info-list">
+                    <li><span>Lokasi</span><span id="lokasi">Dieng, Wonosobo</span></li>
+                    <li><span>Ketinggian</span><span id="tinggi">2.565 mdpl</span></li>
+                    <li><span>Durasi</span><span>1 hari</span></li>
+                    <li><span>Harga</span><span id="harga">Rp 150.000</span></li>
+                </ul>
+
+                <a href="daftar-trip.php" class="btn">Daftar sekarang</a>
             </div>
-        </section>
+        </div>
+    </section>
 
-        <section class="panel">
-            <h2>Sudah termasuk</h2>
-            <ul class="daftar-isi">
-                <li>Pemandu pendakian</li>
-                <li>Tenda dan perlengkapan kelompok</li>
-                <li>Konsumsi sesuai itinerary</li>
-                <li>Simaksi dan tiket masuk</li>
-            </ul>
-        </section>
-    </main>
+    <section class="panel">
+        <h2>Sudah termasuk</h2>
+        <ul class="daftar-isi">
+            <li>Pemandu pendakian</li>
+            <li>Tenda dan perlengkapan kelompok</li>
+            <li>Konsumsi sesuai itinerary</li>
+            <li>Simaksi dan tiket masuk</li>
+        </ul>
+    </section>
+</main>
 
-    <script>
-        // Isi detail otomatis dari ?gunung=kembang|prau|merbabu
-        const data = {
-            kembang: { nama: "Open Trip Gunung Kembang", foto: "aset/kembang.jpg", lokasi: "Jawa Tengah", tinggi: "2.340 mdpl", harga: "Rp 150.000", desk: "Jalur lebih sepi dengan pemandangan perbukitan hijau." },
-            prau:    { nama: "Open Trip Gunung Prau", foto: "aset/prau.jpg", lokasi: "Dieng, Wonosobo", tinggi: "2.565 mdpl", harga: "Rp 150.000", desk: "Jalur relatif singkat dengan sabana luas dan pemandangan matahari terbit." },
-            merbabu: { nama: "Open Trip Gunung Merbabu", foto: "aset/merbabu.jpg", lokasi: "Jawa Tengah", tinggi: "3.145 mdpl", harga: "Rp 150.000", desk: "Pendakian lebih panjang dengan jalur sabana dan panorama gunung sekitar." },
-            andong:  { nama: "Open Trip Gunung Andong", foto: "aset/andong.jpeg", lokasi: "Jawa Tengah", tinggi: "2.800 mdpl", harga: "Rp 150.000", desk: "Pendakian menantang dengan pemandangan alam yang indah." },
-            ungaran: { nama: "Open Trip Gunung Ungaran", foto: "aset/ungaran.jpg", lokasi: "Jawa Tengah", tinggi: "2.950 mdpl", harga: "Rp 150.000", desk: "Rute yang menarik dengan pemandangan sepanjang jalan." },
-            sumbing: { nama: "Open Trip Gunung Sumbing", foto: "aset/sumbing.jpg", lokasi: "Jawa Tengah", tinggi: "3.371 mdpl", harga: "Rp 150.000", desk: "Pendakian menantang dengan pemandangan alam yang memukau." },
-            lawu:    { nama: "Open Trip Gunung Lawu", foto: "aset/lawu.jpg", lokasi: "Jawa Tengah", tinggi: "3.265 mdpl", harga: "Rp 150.000", desk: "Pendakian panjang dengan pemandangan alam yang menakjubkan." },
-            slamet:  { nama: "Open Trip Gunung Slamet", foto: "aset/slamet.jpg", lokasi: "Jawa Tengah", tinggi: "3.428 mdpl", harga: "Rp 150.000", desk: "Pendakian menantang dengan pemandangan alam yang luar biasa." },
-            sindoro: { nama: "Open Trip Gunung Sindoro", foto: "aset/sindoro.jpg", lokasi: "Jawa Tengah", tinggi: "3.150 mdpl", harga: "Rp 150.000", desk: "Pendakian menantang dengan pemandangan alam yang indah." },
-        };
-        const g = data[new URLSearchParams(location.search).get("gunung")];
-        if (g) {
-            document.title = g.nama + " | Kawan Hiking";
-            document.getElementById("nama-gunung").textContent = g.nama;
-            document.getElementById("foto-gunung").src = g.foto;
-            document.getElementById("foto-gunung").alt = g.nama;
-            document.getElementById("lokasi").textContent = g.lokasi;
-            document.getElementById("tinggi").textContent = g.tinggi;
-            document.getElementById("harga").textContent = g.harga;
-            document.getElementById("deskripsi").textContent = g.desk;
-        }
-    </script>
+<script>
+    // Isi detail otomatis dari ?gunung=kembang|prau|merbabu
+    const data = {
+        kembang: { nama: "Open Trip Gunung Kembang", foto: "aset/kembang.jpg", lokasi: "Jawa Tengah", tinggi: "2.340 mdpl", harga: "Rp 150.000", desk: "Jalur lebih sepi dengan pemandangan perbukitan hijau." },
+        prau:    { nama: "Open Trip Gunung Prau", foto: "aset/prau.jpg", lokasi: "Dieng, Wonosobo", tinggi: "2.565 mdpl", harga: "Rp 150.000", desk: "Jalur relatif singkat dengan sabana luas dan pemandangan matahari terbit." },
+        merbabu: { nama: "Open Trip Gunung Merbabu", foto: "aset/merbabu.jpg", lokasi: "Jawa Tengah", tinggi: "3.145 mdpl", harga: "Rp 150.000", desk: "Pendakian lebih panjang dengan jalur sabana dan panorama gunung sekitar." },
+        andong:  { nama: "Open Trip Gunung Andong", foto: "aset/andong.jpeg", lokasi: "Jawa Tengah", tinggi: "2.800 mdpl", harga: "Rp 150.000", desk: "Pendakian menantang dengan pemandangan alam yang indah." },
+        ungaran: { nama: "Open Trip Gunung Ungaran", foto: "aset/ungaran.jpg", lokasi: "Jawa Tengah", tinggi: "2.950 mdpl", harga: "Rp 150.000", desk: "Rute yang menarik dengan pemandangan sepanjang jalan." },
+        sumbing: { nama: "Open Trip Gunung Sumbing", foto: "aset/sumbing.jpg", lokasi: "Jawa Tengah", tinggi: "3.371 mdpl", harga: "Rp 150.000", desk: "Pendakian menantang dengan pemandangan alam yang memukau." },
+        lawu:    { nama: "Open Trip Gunung Lawu", foto: "aset/lawu.jpg", lokasi: "Jawa Tengah", tinggi: "3.265 mdpl", harga: "Rp 150.000", desk: "Pendakian panjang dengan pemandangan alam yang menakjubkan." },
+        slamet:  { nama: "Open Trip Gunung Slamet", foto: "aset/slamet.jpg", lokasi: "Jawa Tengah", tinggi: "3.428 mdpl", harga: "Rp 150.000", desk: "Pendakian menantang dengan pemandangan alam yang luar biasa." },
+        sindoro: { nama: "Open Trip Gunung Sindoro", foto: "aset/sindoro.jpg", lokasi: "Jawa Tengah", tinggi: "3.150 mdpl", harga: "Rp 150.000", desk: "Pendakian menantang dengan pemandangan alam yang indah." },
+    };
 
-    <footer>
-        <p>&copy; 2026 Kawan Hiking Indonesia</p>
-    </footer>
+    const g = data[new URLSearchParams(location.search).get("gunung")];
 
-    <script src="JS/main.js"></script>
-    <script src="JS/session-nav.js"></script>
+    if (g) {
+        document.title = g.nama + " | Kawan Hiking";
+        document.getElementById("nama-gunung").textContent = g.nama;
+        document.getElementById("foto-gunung").src = g.foto;
+        document.getElementById("foto-gunung").alt = g.nama;
+        document.getElementById("lokasi").textContent = g.lokasi;
+        document.getElementById("tinggi").textContent = g.tinggi;
+        document.getElementById("harga").textContent = g.harga;
+        document.getElementById("deskripsi").textContent = g.desk;
+    }
+</script>
+
+<footer>
+    <p>&copy; 2026 Kawan Hiking Indonesia</p>
+</footer>
+
+<script src="JS/main.js"></script>
+<script src="JS/session-nav.js"></script>
 </body>
 </html>

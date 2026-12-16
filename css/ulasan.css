@@ -1,5 +1,4 @@
 /* Simpan sebagai css/ulasan.css */
-
 .filter-ulasan {
     display: flex;
     align-items: center;
@@ -7,17 +6,14 @@
     flex-wrap: wrap;
     margin: 16px 0;
 }
-
 .bintang {
     color: #e0a526;
     letter-spacing: 2px;
     font-size: 1.1rem;
 }
-
 .ringkasan-rating {
     margin-top: 8px;
 }
-
 /* Input bintang: urutan DOM 5 -> 1, ditampilkan terbalik agar hover menyorot dari kiri */
 .input-bintang {
     display: inline-flex;
@@ -25,31 +21,26 @@
     justify-content: flex-end;
     gap: 4px;
 }
-
 .input-bintang input {
     position: absolute;
     opacity: 0;
     pointer-events: none;
 }
-
 .input-bintang label {
     font-size: 2rem;
     line-height: 1;
     color: #c9c9c9;
     cursor: pointer;
 }
-
 .input-bintang label:hover,
 .input-bintang label:hover ~ label,
 .input-bintang input:checked ~ label {
     color: #e0a526;
 }
-
 .input-bintang input:focus-visible + label {
     outline: 2px solid currentColor;
     outline-offset: 2px;
 }
-
 .sr-only {
     position: absolute;
     width: 1px;
@@ -58,28 +49,23 @@
     clip: rect(0 0 0 0);
     white-space: nowrap;
 }
-
 .catatan-kecil {
     font-size: 0.9rem;
     opacity: 0.75;
     margin: 8px 0 14px;
 }
-
 .daftar-ulasan {
     list-style: none;
     margin: 0;
     padding: 0;
 }
-
 .item-ulasan {
     padding: 16px 0;
     border-bottom: 1px solid rgba(0, 0, 0, 0.12);
 }
-
 .item-ulasan:last-child {
     border-bottom: 0;
 }
-
 .ulasan-kepala {
     display: flex;
     justify-content: space-between;
@@ -87,7 +73,6 @@
     flex-wrap: wrap;
     margin-bottom: 4px;
 }
-
 .btn-hapus {
     background: none;
     border: 0;
