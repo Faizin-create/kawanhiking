@@ -1,0 +1,69 @@
+.kepala-komunitas {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+}
+
+.kepala-komunitas .btn {white-space: nowrap; }
+
+.filter {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 30px;
+    margin-top: 28px;
+}
+
+.kolom-filter { display: flex; flex-direction: column; }
+.kolom-filter label {
+    font-size: .9em;
+    font-weight: 600;
+    color: #162938;
+    margin-bottom: 4px;
+}
+
+.kolom-filter input,
+.kolom-filter select {
+    width: 100%;
+    background: transparent;
+    border: none;
+    font-size: 1em;
+    font-weight: 500;
+    color: #162938;
+    padding: 8px 5px;
+}
+
+.kolom-filter input:fokus,
+.kolom-filter select:fokus { background: rgba(255, 255, 255, .5); }
+
+.lencana {
+    align-self: flex-start;
+    background: #162938;
+    color: #fff;
+    font-size: .8em;
+    font-weight: 500;
+    padding: 3px 12px;
+    border-radius: 20px;
+}
+
+.harga small { font-size: .6em; font-weight: 500; }
+.peserta { font-size: .9em; font-weight: 500; }
+
+.btn[disabled] {
+    background: #7f8c96;
+    border-color: #7f8c96;
+    color: #fff;
+    cursor: not-allowed;
+}
+
+.kosong {
+    text-align: #fff;
+    font-weight: 500;
+    margin-top: 30px;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, .6);
+}
+
+@media (max-width: 700px) {
+    .kepala-komunitas { flex-direction: column; }
+    .filter { grid-template-columns: 1fr; gap: 20px;}
+}
