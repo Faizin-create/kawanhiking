@@ -11,8 +11,14 @@
     grid-template-columns: 1fr 1fr;
     gap: 30px;
 }
-.kolom { margin-top: 22px; display: flex; flex-direction: column; }
-.kolom.penuh { margin-top: 28px; }
+.kolom { 
+    margin-top: 22px; 
+    display: flex; 
+    flex-direction: column; 
+}
+.kolom.penuh { 
+    margin-top: 28px; 
+}
 
 .kolom label,
 .label-teks {
@@ -39,24 +45,66 @@
     color: #162938;
     padding: 8px 5px;
 }
-.kolom textarea { resize: vertical; border: 2px solid #162938; border-radius: 6px; }
-.kolom select option { color: #162938; }
+.kolom textarea { 
+    resize: vertical; 
+    border: 2px solid #162938; 
+    border-radius: 6px; 
+}
+.kolom select option { 
+    color: #162938; 
+}
 .kolom input:focus,
 .kolom select:focus,
-.kolom textarea:focus { background: rgba(255, 255, 255, .5); }
+.kolom textarea:focus { 
+    background: rgba(255, 255, 255, .5); 
+}
 
-.pilihan { display: flex; gap: 24px; padding: 8px 0; }
-.pilihan label { font-weight: 500; margin: 0; display: flex; align-items: center; gap: 6px; cursor: pointer; }
+.pilihan { 
+    display: flex; 
+    gap: 24px; 
+    padding: 8px 0; 
+}
+.pilihan label { 
+    font-weight: 500; 
+    margin: 0; 
+    display: flex; 
+    align-items: center; 
+    gap: 6px; 
+    cursor: pointer; 
+}
 .pilihan input,
-.setuju input { accent-color: #162938; }
+.setuju input { 
+    accent-color: #162938; 
+}
 
-.total { font-size: 1.5em; font-weight: 700; color: #162938; padding: 2px 0; }
+.total { 
+    font-size: 1.5em; 
+    font-weight: 700; 
+    color: #162938; 
+    padding: 2px 0; 
+}
 
-.setuju { margin: 24px 0; font-size: .9em; font-weight: 500; }
-.setuju label { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+.setuju { 
+    margin: 24px 0; 
+    font-size: .9em; 
+    font-weight: 500; 
+}
+.setuju label { 
+    display: flex; 
+    align-items: center; 
+    gap: 8px; 
+    cursor: pointer; 
+}
 
-.pesan { margin-top: 16px; font-weight: 600; font-size: .95em; color: #1b6e3a; }
-.pesan.error { color: #b00020; }
+.pesan { 
+    margin-top: 16px; 
+    font-weight: 600; 
+    font-size: .95em; 
+    color: #1b6e3a; 
+}
+.pesan.error { 
+    color: #b00020; 
+}
 
 @media (max-width: 700px) {
     .baris { grid-template-columns: 1fr; gap: 0; }
