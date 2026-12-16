@@ -1,0 +1,157 @@
+/* ===== style.css : gaya umum (warna, font, navbar, footer, layout) ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding-top: 90px;               /* tinggi header fixed */
+    background: url(../aset/background.jpg) no-repeat center / cover fixed;
+    background-color: #5f7d95;
+    color: #162938;
+}
+
+/* ---------- HEADER ---------- */
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 20px 100px;
+    background-color: #162938;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 99;
+}
+.brand { display: flex; align-items: center; gap: 12px; }
+.logo-img { height: 50px; width: 50px; border-radius: 50%; object-fit: cover; }
+.logo { font-size: 2em; color: #fff; user-select: none; }
+
+.navigation { display: flex; align-items: center; }
+.navigation a {
+    position: relative;
+    font-size: 1.1em;
+    color: #fff;
+    text-decoration: none;
+    font-weight: 500;
+    margin-left: 40px;
+}
+.navigation a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 100%;
+    height: 3px;
+    background-color: #fff;
+    border-radius: 5px;
+    transform-origin: right;
+    transform: scaleX(0);
+    transition: transform .5s;
+}
+.navigation a:hover::after,
+.navigation a.aktif::after {
+    transform-origin: left;
+    transform: scaleX(1);
+}
+.navigation a.btnlogin-popup {
+    width: 130px;
+    height: 50px;
+    border: 2px solid #fff;
+    border-radius: 6px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    transition: .5s;
+}
+.navigation a.btnlogin-popup::after { display: none; }
+.navigation a.btnlogin-popup:hover { background: #fff; color: #162938; }
+
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 2em;
+    cursor: pointer;
+}
+
+/* ---------- KONTEN UMUM ---------- */
+main { flex: 1; width: 100%; max-width: 1100px; margin: 0 auto; padding: 40px 20px; }
+
+.panel {
+    background: rgba(255, 255, 255, .85);
+    border: 2px solid rgba(255, 255, 255, .5);
+    border-radius: 20px;
+    backdrop-filter: blur(20px);
+    box-shadow: 0 0 30px rgba(0, 0, 0, .5);
+    padding: 40px;
+    margin-bottom: 30px;
+}
+.panel h1, .panel h2 { color: #162938; margin-bottom: 12px; }
+.panel p { line-height: 1.7; max-width: 70ch; }
+
+.hero { text-align: center; padding: 70px 40px; }
+.hero h1 { font-size: 2.6em; }
+.hero p { margin: 0 auto 28px; }
+
+.btn {
+    display: inline-block;
+    padding: 12px 28px;
+    background: #162938;
+    color: #fff;
+    border: 2px solid #162938;
+    border-radius: 6px;
+    font-size: 1em;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+    transition: .4s;
+}
+.btn:hover { background: transparent; color: #162938; }
+.btn:focus-visible, a:focus-visible, button:focus-visible { outline: 3px solid #4da3ff; outline-offset: 3px; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
+
+.judul-bagian { color: #fff; font-size: 1.6em; margin: 10px 0 18px; text-shadow: 0 2px 8px rgba(0, 0, 0, .6); }
+
+.daftar-isi { margin: 10px 0 0 20px; line-height: 1.9; }
+
+/* ---------- FOOTER ---------- */
+footer {
+    width: 100%;
+    padding: 15px 100px;
+    background-color: #162938;
+    text-align: center;
+}
+footer p { font-size: .9em; font-weight: 500; color: #fff; user-select: none; }
+
+/* ---------- RESPONSIF ---------- */
+@media (max-width: 900px) {
+    header { padding: 15px 20px; flex-wrap: wrap; }
+    .logo { font-size: 1.5em; }
+    .menu-toggle { display: block; }
+    .navigation {
+        display: none;
+        flex-direction: column;
+        align-items: flex-start;
+        width: 100%;
+        padding: 15px 0 5px;
+        gap: 16px;
+    }
+    .navigation.buka { display: flex; }
+    .navigation a { margin-left: 0; }
+    body { padding-top: 80px; }
+    footer { padding: 15px 20px; }
+    .hero h1 { font-size: 1.9em; }
+    .panel { padding: 28px 22px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+}

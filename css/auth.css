@@ -1,0 +1,145 @@
+/* ===== auth.css : login, register, forgot password ===== */
+.auth-main {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Kotak form (sama seperti popup di beranda.html, tapi langsung tampil) */
+.wrapper {
+    position: relative;
+    width: 400px;
+    min-height: 440px;
+    background: transparent;
+    color: #fff;
+    border: 2px solid rgba(255, 255, 255, .7);
+    border-radius: 20px;
+    backdrop-filter: blur(20px);
+    box-shadow: 0 0 30px rgba(0, 0, 0, .5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+.wrapper .form-box {
+    width: 100%;
+    padding: 40px;
+    color: #fff;
+}
+
+/* ---------- FORM ---------- */
+.form-box h2 {
+    font-size: 2em;
+    color: #fff;
+    text-align: center;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, .85);
+}
+.input-box {
+    position: relative;
+    width: 100%;
+    height: 50px;
+    border-bottom: 2px solid rgba(255, 255, 255, .85);
+    margin: 30px 0;
+}
+.input-box label {
+    position: absolute;
+    top: 50%;
+    left: 5px;
+    transform: translateY(-50%);
+    font-size: 1em;
+    font-weight: 500;
+    color: #fff;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, .9);
+    pointer-events: none;
+    transition: .5s;
+}
+.input-box input {
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    border: none;
+    outline: none;
+    font-size: 1em;
+    color: #fff;
+    font-weight: 600;
+    caret-color: #fff;
+    padding: 0 35px 0 5px;
+}
+.input-box .icon {
+    position: absolute;
+    right: 8px;
+    font-size: 1.2em;
+    color: #fff;
+    line-height: 57px;
+}
+.input-box input:focus ~ label,
+.input-box input:valid ~ label {
+    top: -5px;
+}
+.remember-forgot {
+    font-size: .9em;
+    color: #fff;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, .9);
+    font-weight: 500;
+    margin: -15px 0 15px;
+    display: flex;
+    justify-content: space-between;
+}
+.remember-forgot label input {
+    accent-color: #162938;
+    margin-right: 3px;
+}
+.remember-forgot a {
+    color: #fff;
+    text-decoration: none;
+}
+.remember-forgot a:hover {
+    text-decoration: underline;
+}
+.wrapper .btn {
+    width: 100%;
+    height: 45px;
+    background: #2674d9;
+    border: 1px solid rgba(255, 255, 255, .8);
+    outline: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1em;
+    font-weight: 500;
+    color: #fff;
+}
+.wrapper .btn:hover {
+    background: #155bb5;
+    color: #fff;
+}
+.login-register {
+    font-size: .9em;
+    color: #fff;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, .9);
+    font-weight: 500;
+    text-align: center;
+    margin: 25px 0 10px;
+}
+.login-register p a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+}
+.login-register p a:hover {
+    text-decoration: underline;
+}
+
+/* Pesan error / sukses */
+.pesan {
+    font-size: .9em;
+    font-weight: 500;
+    text-align: center;
+    margin-top: 12px;
+    color: #ffd1d1;
+}
+.pesan.sukses { color: #c8f7d1; }
+
+@media (max-width: 480px) {
+    .wrapper { width: 100%; }
+    .wrapper .form-box { padding: 30px 25px; }
+}
