@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trip | Kawan Hiking</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/trip.css">
+</head>
+<body>
+    <header>
+        <div class="brand">
+            <img src="aset/logo.png" alt="Logo Kawan Hiking" class="logo-img">
+            <h2 class="logo">Kawan Hiking</h2>
+        </div>
+        <button class="menu-toggle" aria-label="Buka menu" aria-expanded="false">&#9776;</button>
+        <nav class="navigation">
+            <a href="index.html">Beranda</a>
+            <a href="trip.html" class="aktif">Trip</a>
+            <a href="komunitas.php">Komunitas</a>
+            <a href="info-gunung.html">Info Gunung</a>
+            <a href="tentang.html">Tentang</a>
+            <a href="login.php" class="btnlogin-popup">Login</a>
+        </nav>
+    </header>
+    <main>
+        <section class="panel">
+            <div class='kepala-komunitas'>
+            </div>
+            <h1>Trip Komunitas</h1>
+            <p>Trip yang dibuat oleh sesama pendaki, cari trip yang cocok, lalu gabung. Atau buat trip sendiri dan ajak teman baru.</p>
+            </div>
+            <a href="buat-trip.php" class="btn">Buat trip baru</a>
+        </div>
+        <div class="filter">
+            <label for="filter-gunung">Semua Gunung </label>
+            <select id="filter-gunung">
+                <option value="semua">Semua Gunung</option>
+                <option value="kembang">Gunung Kembang</option>
+                <option value="prau">Gunung Prau</option>
+                <option value="merbabu">Gunung Merbabu</option>
+                <option value="andong">Gunung Andong</option>
+                <option value="ungaran">Gunung Ungaran</option>
+                <option value="sumbing">Gunung Sumbing</option>
+                <option value="lawu">Gunung Lawu</option>
+                <option value="slamet">Gunung Slamet</option>
+                <option value="sindoro">Gunung Sindoro</option>
+            </select>
+        </div>
+        </div>
+        </section>
+
+        <!-- data contoh -->
+         <section class="grid" id="daftar-trip">
+            <article class="kartu" data-gunung="prau" data-kouta="10" data-terisi="6">
+                <img src="aset/prau.jpg" alt="Gunung Prau">
+                <div class="kartu-isi">
+                    <span class="lencana">Gunung Prau</span>
+                    <h3>Prau via Selo</h3>
+                    <span class="meta">Oleh Arin &bull; 20 Des 2026</span>
+                    <p>Pendakian santai untuk pemula, berangkat bareng dari Purworejo</p>
+                    <span class="harga">Rp 150.000<small>/ orang</small></span>
+                    <span class="peserta"><b class="terisi">6</b> / 10 peserta</span>
+                    <button type="button" class="btn btn-gabung">Gabung</button>
+                </div>
+            </article>
+
+            <article class="kartu" data-gunung="merbabu" data-kouta="8" data-terisi="8">
+                <img src="aset/merbabu.jpg" alt="Gunung Merbabu">
+                <div class="kartu-isi">
+                    <span class="lencana">Gunung Merbabu</span>
+                    <h3>Merbabu via Selo</h3>
+                    <span class="meta">Oleh Sinta &bull; 27 Des 2026</span>
+                    <p>Tektok santai, peserta wajib membawa perlengkapan pribadi.</p>
+                    <span class="harga">Rp 150.000 <small>/ orang</small></span>
+                    <span class="peserta"><b class="terisi">8</b> / 8 peserta</span>
+                    <button type="button" class="btn btn-gabung">Gabung</button>
+                </div>
+            </article>
+
+             <article class="kartu" data-gunung="kembang" data-kouta="12" data-terisi="3">
+                <img src="aset/kembang.jpg" alt="Gunung Kembang">
+                <div class="kartu-isi">
+                    <span class="lencana">Gunung Kembang</span>
+                    <h3>Kembang weekend camp</h3>
+                    <span class="meta">Oleh Rafi &bull; 3 Jan 2027</span>
+                    <p>Camping dua hari satu malam, cocok untuk yang baru mulai mendaki.</p>
+                    <span class="harga">Rp 150.000 <small>/ orang</small></span>
+                    <span class="peserta"><b class="terisi">3</b> / 12 peserta</span>
+                    <button type="button" class="btn btn-gabung">Gabung</button>
+                </div>
+            </article>
+
+            <article class="kartu" data-gunung="Prau" data-kouta="15" data-terisi="9">
+                <img src="aset/prau.jpg" alt="Gunung Prau">
+                <div class="kartu-isi">
+                    <span class="lencana">Gunung Prau</span>
+                    <h3>Prau Tahun Baru</h3>
+                    <span class="meta">Oleh Nadia &bull; 31 Des 2026</span>
+                    <p>Menyambut tahun baru di puncak, bawa jaket tebal.</p>
+                    <span class="harga">Rp 150.000 <small>/ orang</small></span>
+                    <span class="peserta"><b class="terisi">9</b> / 15 peserta</span>
+                    <button type="button" class="btn btn-gabung">Gabung</button>
+                </div>
+            </article>
+         </section>
+
+         <p class="kosong" id="kosong" hidden>Belum ada trip komunitas yang cocok dengan pencarianmu.</p>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Kawan Hiking Indonesia</p>
+    </footer>
+
+    <script src="JS/main.js"></script>
+    <script src="JS/komunitas.js"></script>
+</body>
+</html>
