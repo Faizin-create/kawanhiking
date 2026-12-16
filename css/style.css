@@ -5,7 +5,6 @@
     box-sizing: border-box;
     font-family: 'Poppins', sans-serif;
 }
-
 body {
     min-height: 100vh;
     display: flex;
@@ -15,7 +14,6 @@ body {
     background-color: #5f7d95;
     color: #162938;
 }
-
 /* ---------- HEADER ---------- */
 header {
     position: fixed;
@@ -29,26 +27,25 @@ header {
     align-items: center;
     z-index: 99;
 }
-.brand { 
-    display: flex; 
-    align-items: center; 
+.brand {
+    display: flex;
+    align-items: center;
     gap: 12px;
- }
-.logo-img { 
-    height: 50px; 
-    width: 50px; 
-    border-radius: 50%; 
-    object-fit: cover; 
 }
-.logo { 
-    font-size: 2em; 
-    color: #fff; 
-    user-select: none; 
+.logo-img {
+    height: 50px;
+    width: 50px;
+    border-radius: 50%;
+    object-fit: cover;
 }
-
-.navigation { 
-    display: flex; 
-    align-items: center; 
+.logo {
+    font-size: 2em;
+    color: #fff;
+    user-select: none;
+}
+.navigation {
+    display: flex;
+    align-items: center;
 }
 .navigation a {
     position: relative;
@@ -86,14 +83,13 @@ header {
     align-items: center;
     transition: .5s;
 }
-.navigation a.btnlogin-popup::after { 
-    display: none; 
+.navigation a.btnlogin-popup::after {
+    display: none;
 }
-.navigation a.btnlogin-popup:hover { 
-    background: #fff; 
-    color: #162938; 
+.navigation a.btnlogin-popup:hover {
+    background: #fff;
+    color: #162938;
 }
-
 .menu-toggle {
     display: none;
     background: none;
@@ -102,16 +98,14 @@ header {
     font-size: 2em;
     cursor: pointer;
 }
-
 /* ---------- KONTEN UMUM ---------- */
-main { 
-    flex: 1; 
-    width: 100%; 
-    max-width: 1100px; 
-    margin: 0 auto; 
-    padding: 40px 20px; 
+main {
+    flex: 1;
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 20px;
 }
-
 .panel {
     background: rgba(255, 255, 255, .85);
     border: 2px solid rgba(255, 255, 255, .5);
@@ -121,26 +115,26 @@ main {
     padding: 40px;
     margin-bottom: 30px;
 }
-.panel h1, .panel h2 { 
-    color: #162938; 
-    margin-bottom: 12px; 
+.panel h1,
+.panel h2 {
+    color: #162938;
+    margin-bottom: 12px;
 }
-.panel p { 
-    line-height: 1.7; 
-    max-width: 70ch; 
+.panel p {
+    line-height: 1.7;
+    max-width: 70ch;
 }
-
-.hero { 
-    text-align: center; 
-    padding: 70px 40px; 
+.hero {
+    text-align: center;
+    padding: 70px 40px;
 }
-.hero h1 { 
-    font-size: 2.6em; 
+.hero h1 {
+    font-size: 2.6em;
 }
-.hero p { 
-    margin: 0 auto 28px; 
+.hero p {
+    margin: 0 auto 28px;
 }
-
+/* ---------- TOMBOL ---------- */
 .btn {
     display: inline-block;
     padding: 12px 28px;
@@ -153,8 +147,22 @@ main {
     text-decoration: none;
     cursor: pointer;
     transition: .4s;
+    box-shadow: 0 2px 6px rgba(37, 99, 235, 0.2);
 }
-
+.btn:hover {
+    background: transparent;
+    color: #162938;
+}
+/* tombol mengecil saat diklik/tahan */
+.btn:active {
+    transform: scale(0.94);
+}
+.btn:focus-visible,
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid #4da3ff;
+    outline-offset: 3px;
+}
 .ulasan-pil {
     display: inline-flex;
     align-items: center;
@@ -172,33 +180,22 @@ main {
     background: rgba(255, 255, 255, .3);
     color: #fff;
 }
-.btn:hover { 
-    background: transparent; 
-    color: #162938; 
+/* ---------- GRID & DAFTAR ---------- */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
 }
-.btn:focus-visible, a:focus-visible, button:focus-visible { 
-    outline: 3px solid #4da3ff; 
-    outline-offset: 3px; 
+.judul-bagian {
+    color: #fff;
+    font-size: 1.6em;
+    margin: 10px 0 18px;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, .6);
 }
-
-.grid { 
-    display: grid; 
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); 
-    gap: 24px; 
+.daftar-isi {
+    margin: 10px 0 0 20px;
+    line-height: 1.9;
 }
-
-.judul-bagian { 
-    color: #fff; 
-    font-size: 1.6em; 
-    margin: 10px 0 18px; 
-    text-shadow: 0 2px 8px rgba(0, 0, 0, .6); 
-}
-
-.daftar-isi { 
-    margin: 10px 0 0 20px; 
-    line-height: 1.9; 
-}
-
 /* ---------- FOOTER ---------- */
 footer {
     width: 100%;
@@ -206,22 +203,24 @@ footer {
     background-color: #162938;
     text-align: center;
 }
-footer p { 
-    font-size: .9em; 
-    font-weight: 500; 
-    color: #fff; 
-    user-select: none; 
+footer p {
+    font-size: .9em;
+    font-weight: 500;
+    color: #fff;
+    user-select: none;
 }
-
 /* ---------- RESPONSIF ---------- */
 @media (max-width: 900px) {
-    header { 
-        padding: 15px 20px; 
-        flex-wrap: wrap; }
-    .logo { 
-        font-size: 1.5em; }
-    .menu-toggle { 
-        display: block; }
+    header {
+        padding: 15px 20px;
+        flex-wrap: wrap;
+    }
+    .logo {
+        font-size: 1.5em;
+    }
+    .menu-toggle {
+        display: block;
+    }
     .navigation {
         display: none;
         flex-direction: column;
@@ -230,19 +229,27 @@ footer p {
         padding: 15px 0 5px;
         gap: 16px;
     }
-    .navigation.buka { 
-        display: flex; }
-    .navigation a { 
-        margin-left: 0; }
-    body { 
-        padding-top: 80px; }
-    footer { 
-        padding: 15px 20px; }
-    .hero h1 { 
-        font-size: 1.9em; }
-    .panel { 
-        padding: 28px 22px; }
+    .navigation.buka {
+        display: flex;
+    }
+    .navigation a {
+        margin-left: 0;
+    }
+    body {
+        padding-top: 80px;
+    }
+    footer {
+        padding: 15px 20px;
+    }
+    .hero h1 {
+        font-size: 1.9em;
+    }
+    .panel {
+        padding: 28px 22px;
+    }
 }
 @media (prefers-reduced-motion: reduce) {
-    * { transition: none !important; }
+    * {
+        transition: none !important;
+    }
 }
