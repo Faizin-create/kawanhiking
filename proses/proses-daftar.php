@@ -1,110 +1,80 @@
 <?php
 session_start();
+date_default_timezone_set('Asia/Jakarta');
 
-// Kalau belum login, arahkan ke halaman login
 if (!isset($_SESSION['user_id'])) {
     header('Location: ../login.php?status=harus_login');
     exit;
 }
 
-require_once __DIR__ . '/../includes/koneksi.php';   // menyediakan variabel $koneksi (mysqli)
-
-// Agar error mysqli dilempar sebagai exception (bisa ditangkap try/catch)
+require_once __DIR__ . '/../includes/koneksi.php';
 mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
 
-// Fungsi untuk kembali ke form pendaftaran dengan status gagal
-function gagal(): void
+$gunung  = (string) ($_POST['gunung'] ?? '');
+$tanggal = (string) ($_POST['tanggal_berangkat'] ?? '');
+
+function kembali($status, $gunung, $tanggal)
 {
-    header('Location: ../daftar-trip.php?status=gagal');
+    header('Location: ../daftar-trip.php?' . http_build_query(compact('status', 'gunung', 'tanggal')));
     exit;
 }
 
-// Hanya terima metode POST
-if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    gagal();
+$token   = (string) ($_POST['csrf_token'] ?? '');
+$nama    = trim((string) ($_POST['nama_lengkap'] ?? ''));
+$email   = (string) ($_SESSION['email'] ?? '');   // selalu email akun
+$wa      = trim((string) ($_POST['no_whatsapp'] ?? ''));
+$jk      = (string) ($_POST['jenis_kelamin'] ?? '');
+$jumlah  = (int) ($_POST['jumlah_peserta'] ?? 0);
+$catatan = trim((string) ($_POST['catatan'] ?? ''));
+$daftarGunung = ['kembang', 'prau', 'merbabu', 'andong', 'ungaran', 'sumbing', 'lawu', 'slamet', 'sindoro'];
+$tgl = DateTime::createFromFormat('Y-m-d', $tanggal);
+
+if (empty($_SESSION['csrf_daftar']) || !hash_equals($_SESSION['csrf_daftar'], $token)
+    || $nama === '' || mb_strlen($nama) > 100 || $email === ''
+    || !preg_match('/^[0-9]{10,14}$/', $wa)
+    || !in_array($jk, ['laki laki', 'perempuan'], true)
+    || !in_array($gunung, $daftarGunung, true)
+    || !$tgl || $tgl->format('Y-m-d') !== $tanggal || $tanggal < date('Y-m-d')
+    || $jumlah < 1 || $jumlah > 6 || !isset($_POST['setuju'])) {
+    kembali('tidak_valid', $gunung, $tanggal);
 }
 
-// Daftar harga dihitung di server (jangan percaya data-harga dari browser)
-$daftar_harga = [
-    'kembang' => 150000,
-    'prau'    => 150000,
-    'merbabu' => 150000,
-    'andong'  => 150000,
-    'ungaran' => 150000,
-    'sumbing' => 150000,
-    'lawu'    => 150000,
-    'slamet'  => 150000,
-    'sindoro' => 150000,
-];
-
-// Ambil & bersihkan input
-$nama_lengkap      = trim($_POST['nama_lengkap'] ?? '');
-$email             = trim($_POST['email'] ?? '');
-$no_whatsapp       = trim($_POST['no_whatsapp'] ?? '');
-$jenis_kelamin     = $_POST['jenis_kelamin'] ?? '';
-$gunung            = $_POST['gunung'] ?? '';
-$tanggal_berangkat = $_POST['tanggal_berangkat'] ?? '';
-$jumlah_peserta    = (int) ($_POST['jumlah_peserta'] ?? 0);
-$catatan           = trim($_POST['catatan'] ?? '');
-$setuju            = isset($_POST['setuju']);
-
-// Cek tanggal: formatnya harus Y-m-d dan benar-benar ada di kalender
-$tgl       = DateTime::createFromFormat('Y-m-d', $tanggal_berangkat);
-$tgl_valid = $tgl && $tgl->format('Y-m-d') === $tanggal_berangkat;
-$hari_ini  = new DateTime('today');
-
-// Validasi sisi server
-if (
-    $nama_lengkap === '' || mb_strlen($nama_lengkap) > 100 ||
-    !filter_var($email, FILTER_VALIDATE_EMAIL) || mb_strlen($email) > 100 ||
-    !preg_match('/^[0-9]{10,14}$/', $no_whatsapp) ||
-    !in_array($jenis_kelamin, ['Laki-laki', 'Perempuan'], true) ||
-    !isset($daftar_harga[$gunung]) ||
-    !$tgl_valid || $tgl < $hari_ini ||
-    $jumlah_peserta < 1 || $jumlah_peserta > 10 ||
-    !$setuju
-) {
-    gagal();
-}
-
-// Hitung biaya di server
-$harga_per_orang = $daftar_harga[$gunung];
-$total_biaya     = $harga_per_orang * $jumlah_peserta;
-$catatan_db      = $catatan !== '' ? $catatan : null;
-
-// Simpan ke database (prepared statement mysqli)
 try {
-    $sql = "INSERT INTO pendaftaran_trip
-                (nama_lengkap, email, no_whatsapp, jenis_kelamin, gunung,
-                 tanggal_berangkat, jumlah_peserta, harga_per_orang, total_biaya, catatan)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+    mysqli_begin_transaction($koneksi);
 
-    $stmt = mysqli_prepare($koneksi, $sql);
-
-    // s = string, i = integer
-    mysqli_stmt_bind_param(
-        $stmt,
-        'ssssssiiis',
-        $nama_lengkap,
-        $email,
-        $no_whatsapp,
-        $jenis_kelamin,
-        $gunung,
-        $tanggal_berangkat,
-        $jumlah_peserta,
-        $harga_per_orang,
-        $total_biaya,
-        $catatan_db
-    );
-
+    // Cek kuota dan pendaftaran ganda
+    $stmt = mysqli_prepare($koneksi, "SELECT email, jumlah_peserta FROM pendaftaran_trip
+        WHERE gunung = ? AND tanggal_berangkat = ? AND status <> 'dibatalkan' FOR UPDATE");
+    mysqli_stmt_bind_param($stmt, 'ss', $gunung, $tanggal);
     mysqli_stmt_execute($stmt);
-    mysqli_stmt_close($stmt);
+    $rombongan = mysqli_fetch_all(mysqli_stmt_get_result($stmt), MYSQLI_ASSOC);
+
+    $status = '';
+    if (in_array(strtolower($email), array_map('strtolower', array_column($rombongan, 'email')), true)) {
+        $status = 'sudah';
+    } elseif (array_sum(array_column($rombongan, 'jumlah_peserta')) + $jumlah > 6) {
+        $status = 'penuh';
+    }
+    if ($status !== '') {
+        mysqli_rollback($koneksi);
+        kembali($status, $gunung, $tanggal);
+    }
+
+    $harga = 150000;
+    $total = $harga * $jumlah;
+    $stmt = mysqli_prepare($koneksi, "INSERT INTO pendaftaran_trip
+        (nama_lengkap, email, no_whatsapp, jenis_kelamin, gunung, tanggal_berangkat,
+         jumlah_peserta, harga_per_orang, total_biaya, catatan, status)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'menunggu')");
+    mysqli_stmt_bind_param($stmt, 'ssssssiiis', $nama, $email, $wa, $jk, $gunung, $tanggal, $jumlah, $harga, $total, $catatan);
+    mysqli_stmt_execute($stmt);
+    $id = mysqli_insert_id($koneksi);
+    mysqli_commit($koneksi);
 } catch (mysqli_sql_exception $e) {
-    error_log('Insert pendaftaran gagal: ' . $e->getMessage());
-    gagal();
+    mysqli_rollback($koneksi);
+    error_log('Gagal daftar trip: ' . $e->getMessage());
+    kembali('gagal', $gunung, $tanggal);
 }
 
-// Tutup koneksi, lalu arahkan kembali ke form
-mysqli_close($koneksi);
-header('Location: ../daftar-trip.php?status=sukses');
+header('Location: ../pembayaran.php?id=' . $id);
 exit;
