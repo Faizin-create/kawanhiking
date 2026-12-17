@@ -163,22 +163,27 @@ button:focus-visible {
     outline: 3px solid #4da3ff;
     outline-offset: 3px;
 }
-.ulasan-pil {
-    display: inline-flex;
-    align-items: center;
-    padding: 6px 14px;
-    font-size: 14px;
-    font-weight: 600;
-    border-radius: 50px;
-    background: rgba(255, 255, 255, .16);
-    color: #fff;
-    border: 2px solid rgba(255, 255, 255, .8);
-    text-decoration: none;
-    transition: background .3s, color .3s;
+/* Baris harga dan tautan ulasan di card trip */
+
+/* Baris harga dan tautan ulasan di card trip */
+.baris-harga {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
 }
-.ulasan-pil:hover {
-    background: rgba(255, 255, 255, .3);
-    color: #fff;
+.link-ulasan {
+    order: -1;              /* pindah ke sebelah kiri harga */
+    color: inherit;
+    font-size: .9rem;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    white-space: nowrap;
+}
+.link-ulasan:hover { opacity: .7; }
+.link-ulasan:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
 }
 /* ---------- GRID & DAFTAR ---------- */
 .grid {
