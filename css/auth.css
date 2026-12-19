@@ -138,6 +138,8 @@
     color: #ffd1d1;
 }
 .pesan.sukses { color: #c8f7d1; }
+/* teks kamu sudah logout */
+.pesan.sukses.logout {color : red}
 
 @media (max-width: 480px) {
     .wrapper { width: 100%; }

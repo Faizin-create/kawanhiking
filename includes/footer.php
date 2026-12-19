@@ -4,7 +4,7 @@ $js_tambahan = $js_tambahan ?? [];
 ?>
 
 <footer>
-    <p>&copy; <?= date('Y') ?> Kawan Hiking Indonesia</p>
+    <p>&copy; <?= date('Y') ?> Kawan Hiking </p>
 </footer>
 
 <script src="JS/main.js"></script>
