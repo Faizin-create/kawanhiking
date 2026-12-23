@@ -11,7 +11,10 @@ include 'includes/header.php';
         <a href="trip.html" class="btn">Lihat Trip</a>
     </section>
 
-    <h2 class="judul-bagian">Pilihan gunung</h2>
+    <div class="judul-bagian-wrapper">
+        <h2 class="judul-bagian">Pilihan gunung</h2>
+        <h3 class="judul-bagian-kanan"><a href="trip.html">Lihat semua gunung</a></h3>
+    </div>
 
     <section class="grid">
         <article class="kartu">

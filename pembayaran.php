@@ -37,13 +37,15 @@ include 'includes/header.php';
 ?>
 
 <main>
-    <section class="panel" style="text-align:center">
+    <section class="panel-pembayaran">
         <h1>Pembayaran Trip</h1>
         <p>No. pendaftaran <?= (int) $order['id'] ?>. Scan QR lalu bayar tepat <strong><?= $total ?></strong>.</p>
         <img src="aset/qr_kawanhiking.jpeg" alt="Kode QRIS pembayaran" style="width:100%;max-width:340px;height:auto">
         <p>Setelah membayar, kirim bukti lewat WhatsApp. Lampirkan foto bukti di chat.</p>
-        <a href="<?= htmlspecialchars($linkWa) ?>" class="btn" target="_blank" rel="noopener">Kirim bukti pembayaran</a>
-        <p><a href="profil.php" class="btn-status">Lihat status pembayaran</a></p>
+        <div class="payment-actions">
+            <a href="<?= htmlspecialchars($linkWa) ?>" class="btn" target="_blank" rel="noopener">Kirim bukti pembayaran</a>
+            <a href="profil.php" class="btn btn-status">Lihat status pembayaran</a>
+        </div>
     </section>
 </main>
 

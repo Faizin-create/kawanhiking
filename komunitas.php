@@ -117,14 +117,21 @@ include 'includes/header.php';
         </div>
 
         <form method="get" action="komunitas.php" class="filter">
-            <label for="filter-gunung">Gunung</label>
-            <select id="filter-gunung" name="gunung" onchange="this.form.submit()">
-                <option value="semua">Semua Gunung</option>
-                <?php foreach ($daftarGunung as $kode => $g): ?>
-                    <option value="<?= e($kode) ?>"<?= $kode === $filter ? ' selected' : '' ?>><?= e($g[0]) ?></option>
-                <?php endforeach; ?>
-            </select>
-            <noscript><button type="submit" class="btn">Terapkan</button></noscript>
+            <div class="kolom-filter">
+                <label for="filter-gunung">Gunung</label>
+                <select id="filter-gunung" name="gunung" onchange="this.form.submit()">
+                    <option value="semua">Semua Gunung</option>
+                    <?php foreach ($daftarGunung as $kode => $g): ?>
+                        <option value="<?= e($kode) ?>"<?= $kode === $filter ? ' selected' : '' ?>><?= e($g[0]) ?></option>
+                    <?php endforeach; ?>
+                </select>
+            </div>
+            <noscript>
+                <div class="kolom-filter">
+                    <label aria-hidden="true">&nbsp;</label>
+                    <button type="submit" class="btn">Terapkan</button>
+                </div>
+            </noscript>
         </form>
 
         <?php if ($pesan !== ''): ?>
