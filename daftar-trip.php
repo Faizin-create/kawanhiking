@@ -52,6 +52,8 @@ $tanggalDipilih = (string) ($_GET['tanggal'] ?? '');
 
                 <div class="kolom">
                     <label for="email">Email</label>
+                    <!-- Otomatis terisi dari email akun yang sedang login pada session -->
+                    <!-- readonly membuat email tidak bisa diubah; pengguna dapat mengklik dan menyorotnya -->
                     <input type="email" id="email" name="email" value="<?= htmlspecialchars($_SESSION['email'] ?? '') ?>" readonly required>
                 </div>
             </div>
