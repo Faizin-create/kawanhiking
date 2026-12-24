@@ -170,6 +170,7 @@ main {
     gap: 12px;
     flex-wrap: wrap;
 }
+<<<<<<< HEAD
 .btn-edit-profil {
     display: inline-block;
     width: fit-content;
@@ -197,15 +198,20 @@ main {
     text-decoration: none;
     cursor: pointer;
     transition: .4s;
+=======
+
+.btn-status {
+    align-self: center;
+>>>>>>> c7b0e1856fa27b73d341792a06c360062a8d5647
 }
 .btn:hover,
-.btn-pembayaran, .btn-edit-profil:hover {
+.btn-status:hover {
     background: transparent;
     color: #162938;
 }
 /* tombol mengecil saat diklik/tahan */
 .btn:active,
-.btn-pembayaran:active {
+.btn-status:active {
     transform: scale(0.94);
 }
 .btn:focus-visible,
