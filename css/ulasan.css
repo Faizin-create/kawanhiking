@@ -85,11 +85,6 @@
     font-weight: 500;
     text-decoration: none;
     cursor: pointer;
-<<<<<<< HEAD
     text-decoration: underline;
     font: inherit;
 }
-=======
-    transition: .4s;
-}
->>>>>>> ae3b6549954475b380b377db0cafe450a9d6d6cd
