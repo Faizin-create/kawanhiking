@@ -116,8 +116,8 @@ include 'includes/header.php';
             </div>
 
             <!-- FUNGSI: Tombol simpan perubahan atau tombol kembali ke profil. -->
-            <button type="submit" class="btn">Simpan Perubahan</button>
-            <a href="profil.php" class="btn">Batal</a>
+            <button type="submit" class="btn-edit">Simpan Perubahan</button>
+            <a href="profil.php" class="btn-edit">Batal</a>
 
             <!-- FUNGSI: Tampilkan pesan error atau keberhasilan validasi. -->
             <?php if ($pesan !== ''): ?>

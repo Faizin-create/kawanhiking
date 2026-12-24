@@ -177,6 +177,22 @@ main {
     transition: .4s;
 }
 
+.btn-edit {
+    display: inline-block;
+    width: fit-content;
+    padding: 6px 10px;
+    background: #162938;
+    color: #fff;
+    border: 2px solid #162938;
+    border-radius: 8px;
+    font-size: 1em;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+    transition: .4s;
+    margin: 10px 0 0 0;
+}
+
 .btn-pembayaran {
     display: inline-block;
     width: fit-content;
