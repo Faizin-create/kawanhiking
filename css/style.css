@@ -162,6 +162,35 @@ main {
     box-shadow: 0 2px 6px rgba(37, 99, 235, 0.2);
 }
 
+.btn-edit-profil {
+    display: inline-block;
+    width: fit-content;
+    padding: 8px 20px;
+    background: #162938;
+    color: #fff;
+    border: 2px solid #162938;
+    border-radius: 8px;
+    font-size: 1em;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+    transition: .4s;
+}
+
+.btn-pembayaran {
+    display: inline-block;
+    width: fit-content;
+    padding: 6px 14px;
+    color: #fff;
+    background: #162938;
+    border: 2px solid #162938;
+    border-radius: 8px;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+    transition: .4s;
+}
+
 /* tombol status pembayaran */
 .payment-actions {
     display: flex;
@@ -175,12 +204,16 @@ main {
     align-self: center;
 }
 .btn:hover,
+.btn-pembayaran:hover,
+.btn-edit-profil:hover,
 .btn-status:hover {
     background: transparent;
     color: #162938;
 }
 /* tombol mengecil saat diklik/tahan */
 .btn:active,
+.btn-pembayaran:active,
+.btn-edit-profil:active,
 .btn-status:active {
     transform: scale(0.94);
 }
