@@ -281,7 +281,7 @@ include 'includes/header.php';
                         <p><?= nl2br(e($u['komentar'])) ?></p>
 
                         <?php if ($sudahLogin && (int) $u['user_id'] === $userId): ?>
-                            <form action="ulasan.php<?= $filter !== '' ? '?gunung=' . e(urlencode($filter)) : '' ?>" method="post" onsubmit="return confirm('Hapus ulasan ini?');">
+                            <form class="form-hapus" action="ulasan.php<?= $filter !== '' ? '?gunung=' . e(urlencode($filter)) : '' ?>" method="post">
                                 <input type="hidden" name="csrf_token" value="<?= e($_SESSION['csrf_ulasan']) ?>">
                                 <input type="hidden" name="aksi" value="hapus">
                                 <input type="hidden" name="id" value="<?= (int) $u['id'] ?>">
@@ -293,6 +293,39 @@ include 'includes/header.php';
             </ul>
         <?php endif; ?>
     </section>
+
+    <!-- Popup peringatan hapus -->
+    <dialog id="popup-hapus" class="popup-hapus" aria-labelledby="judul-popup">
+        <h3 id="judul-popup">Hapus ulasan ini?</h3>
+        <div class="popup-tombol">
+            <button type="button" id="batal-hapus" class="popup-batal">Tidak</button>
+            <button type="button" id="ya-hapus" class="popup-ya">Ya</button>
+        </div>
+    </dialog>
 </main>
+
+
+<script>
+(function () {
+    const popup = document.getElementById('popup-hapus');
+    let formDipilih = null;
+
+    document.querySelectorAll('.form-hapus').forEach(function (form) {
+        form.addEventListener('submit', function (event) {
+            event.preventDefault(); // tahan dulu sampai dikonfirmasi
+            formDipilih = form;
+            popup.showModal();
+        });
+    });
+
+    document.getElementById('batal-hapus').addEventListener('click', function () {
+        popup.close();
+    });
+
+    document.getElementById('ya-hapus').addEventListener('click', function () {
+        if (formDipilih) formDipilih.submit();
+    });
+})();
+</script>
 
 <?php include 'includes/footer.php'; ?>
