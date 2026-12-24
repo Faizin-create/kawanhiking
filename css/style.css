@@ -223,7 +223,8 @@ main {
 .btn-pembayaran:hover,
 .btn-edit-profil:hover,
 .btn-status:hover,
-.btn-edit:hover {
+.btn-edit:hover,
+.btn-hapus:hover {
     background: transparent;
     color: #162938;
 }
@@ -232,7 +233,8 @@ main {
 .btn-pembayaran:active,
 .btn-edit-profil:active,
 .btn-status:active,
-.btn-edit:active {
+.btn-edit:active,
+.btn-hapus:active {
     transform: scale(0.94);
 }
 .btn:focus-visible,
