@@ -170,39 +170,9 @@ main {
     gap: 12px;
     flex-wrap: wrap;
 }
-<<<<<<< HEAD
-.btn-edit-profil {
-    display: inline-block;
-    width: fit-content;
-    padding: 8px 20px;
-    background: #162938;
-    color: #fff;
-    border: 2px solid #162938;
-    border-radius: 8px;
-    font-size: 1em;
-    font-weight: 500;
-    text-decoration: none;
-    cursor: pointer;
-    transition: .4s;
-    text-align: center;
-}
-.btn-pembayaran {
-    display: inline-block;
-    width: fit-content;
-    padding: 6px 14px;
-    color: #fff;
-    background: #162938;
-    border: 2px solid #162938;
-    border-radius: 8px;
-    font-weight: 500;
-    text-decoration: none;
-    cursor: pointer;
-    transition: .4s;
-=======
 
 .btn-status {
     align-self: center;
->>>>>>> c7b0e1856fa27b73d341792a06c360062a8d5647
 }
 .btn:hover,
 .btn-status:hover {
