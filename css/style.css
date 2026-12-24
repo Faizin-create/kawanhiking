@@ -62,7 +62,7 @@ header {
     bottom: -6px;
     width: 100%;
     height: 3px;
-    background-color: #fff;
+    background-color:#E9873A;
     border-radius: 5px;
     transform-origin: right;
     transform: scaleX(0);
@@ -70,6 +70,7 @@ header {
 }
 .navigation a:hover::after,
 .navigation a.aktif::after {
+    background-color: #E9873A;
     transform-origin: left;
     transform: scaleX(1);
 }
