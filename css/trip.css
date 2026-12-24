@@ -84,7 +84,7 @@
     justify-content: space-between;
     gap: 16px;
     padding: 10px 0;
-    border-bottom: 2px solid rgba(22, 41, 56, .15);
+    border-bottom: 2px solid rgba(50, 56, 22, 0.15);
     font-weight: 500;
 }
 .info-list li span:last-child {

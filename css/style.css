@@ -183,6 +183,7 @@ main {
     text-decoration: none;
     cursor: pointer;
     transition: .4s;
+    text-align: center;
 }
 .btn-pembayaran {
     display: inline-block;
