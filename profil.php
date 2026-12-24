@@ -52,7 +52,7 @@ include 'includes/header.php';
         <p><strong>Email:</strong> <?= htmlspecialchars($email) ?></p>
 
         <!-- Tombol menuju halaman edit profil. -->
-        <a href="edit-profil.php" class="btn">Edit Profil</a>
+        <a href="edit-profil.php" class="btn-edit">Edit Profil</a>
     </section>
 
     <section class="panel">
