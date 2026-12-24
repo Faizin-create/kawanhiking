@@ -1,21 +1,28 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
+    <!-- Fungsi: mengatur informasi dasar dokumen dan tampilan halaman. -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Info Gunung | Kawan Hiking</title>
+
+    <!-- Fungsi: memuat file CSS untuk gaya umum dan tampilan kartu trip. -->
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/trip.css">
 </head>
 <body>
+<!-- Fungsi: menampilkan logo, tombol menu, dan navigasi utama. -->
 <header>
     <div class="brand">
+        <!-- Fungsi: menampilkan identitas website Kawan Hiking. -->
         <img src="aset/logo.png" alt="Logo Kawan Hiking" class="logo-img">
         <h2 class="logo">Kawan Hiking</h2>
     </div>
 
+    <!-- Fungsi: tombol untuk membuka atau menutup menu pada layar kecil. -->
     <button class="menu-toggle" aria-label="Buka menu" aria-expanded="false">&#9776;</button>
 
+    <!-- Fungsi: menyediakan tautan menuju halaman utama website. -->
     <nav class="navigation">
         <a href="index.html">Beranda</a>
         <a href="trip.html">Trip</a>
@@ -27,12 +34,15 @@
 </header>
 
 <main>
+    <!-- Fungsi: menampilkan judul dan pengantar halaman informasi gunung. -->
     <section class="panel">
         <h1>Info Gunung</h1>
         <p>Gambaran singkat gunung-gunung yang tersedia di Kawan Hiking. Ketinggian dan jalur dapat memiliki variasi menurut sumber serta kondisi lapangan; cek informasi pengelola sebelum berangkat.</p>
     </section>
 
+    <!-- Fungsi: wadah grid yang menampilkan daftar kartu informasi gunung. -->
     <section class="grid">
+        <!-- FUNGSI: menampilkan informasi dan gambar Gunung Kembang. -->
         <article class="kartu">
             <img src="aset/kembang.jpg" alt="Gunung Kembang">
             <div class="kartu-isi">
@@ -42,6 +52,7 @@
             </div>
         </article>
 
+        <!-- FUNGSI: menampilkan informasi dan gambar Gunung Prau. -->
         <article class="kartu">
             <img src="aset/prau.jpg" alt="Gunung Prau">
             <div class="kartu-isi">
@@ -51,6 +62,7 @@
             </div>
         </article>
 
+        <!-- FUNGSI: menampilkan informasi dan gambar Gunung Merbabu. -->
         <article class="kartu">
             <img src="aset/merbabu.jpg" alt="Gunung Merbabu">
             <div class="kartu-isi">
@@ -60,6 +72,7 @@
             </div>
         </article>
 
+        <!-- FUNGSI: menampilkan informasi dan gambar Gunung Sumbing. -->
         <article class="kartu">
             <img src="aset/sumbing.jpg" alt="Gunung Sumbing">
             <div class="kartu-isi">
@@ -69,6 +82,7 @@
             </div>
         </article>
 
+        <!-- FUNGSI: menampilkan informasi dan gambar Gunung Sindoro. -->
         <article class="kartu">
             <img src="aset/sindoro.jpg" alt="Gunung Sindoro">
             <div class="kartu-isi">
@@ -78,6 +92,7 @@
             </div>
         </article>
 
+        <!-- FUNGSI: menampilkan informasi dan gambar Gunung Slamet. -->
         <article class="kartu">
             <img src="aset/slamet.jpg" alt="Gunung Slamet">
             <div class="kartu-isi">
@@ -87,6 +102,7 @@
             </div>
         </article>
 
+        <!-- FUNGSI: menampilkan informasi dan gambar Gunung Lawu. -->
         <article class="kartu">
             <img src="aset/lawu.jpg" alt="Gunung Lawu">
             <div class="kartu-isi">
@@ -96,6 +112,7 @@
             </div>
         </article>
 
+        <!-- FUNGSI: menampilkan informasi dan gambar Gunung Andong. -->
         <article class="kartu">
             <img src="aset/andong.jpeg" alt="Gunung Andong">
             <div class="kartu-isi">
@@ -105,6 +122,7 @@
             </div>
         </article>
 
+        <!-- FUNGSI: menampilkan informasi dan gambar Gunung Ungaran. -->
         <article class="kartu">
             <img src="aset/ungaran.jpg" alt="Gunung Ungaran">
             <div class="kartu-isi">
@@ -115,6 +133,7 @@
         </article>
     </section>
 
+    <!-- FUNGSI: menampilkan tips persiapan pendakian untuk semua pengguna. -->
     <section class="panel" style="margin-top:30px">
         <h2>Tips umum</h2>
         <ul class="daftar-isi">
@@ -125,10 +144,12 @@
     </section>
 </main>
 
+<!-- FUNGSI: menampilkan bagian bawah halaman. -->
 <footer>
     <p>&copy; 2026 Kawan Hiking </p>
 </footer>
 
+<!-- FUNGSI: memuat JavaScript untuk menu dan pengelolaan navigasi sesi. -->
 <script src="JS/main.js"></script>
 <script src="JS/session-nav.js"></script>
 </body>
