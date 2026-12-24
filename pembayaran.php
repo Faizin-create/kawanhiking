@@ -43,8 +43,8 @@ include 'includes/header.php';
         <img src="aset/qr_kawanhiking.jpeg" alt="Kode QRIS pembayaran" style="width:100%;max-width:340px;height:auto">
         <p>Setelah membayar, kirim bukti lewat WhatsApp. Lampirkan foto bukti di chat.</p>
         <div class="payment-actions">
-            <a href="<?= htmlspecialchars($linkWa) ?>" class="btn" target="_blank" rel="noopener">Kirim bukti pembayaran</a>
-            <a href="profil.php" class="btn btn-status">Lihat status pembayaran</a>
+            <a href="<?= htmlspecialchars($linkWa) ?>" class="btn-pembayaran" target="_blank" rel="noopener">Kirim bukti pembayaran</a>
+            <a href="profil.php" class="btn-pembayaran">Lihat status pembayaran</a>
         </div>
     </section>
 </main>

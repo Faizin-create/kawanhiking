@@ -43,7 +43,7 @@ include 'includes/header.php';
         <p><strong>Nama:</strong> <?= htmlspecialchars($_SESSION['nama'] ?? '') ?></p>
         <p><strong>Email:</strong> <?= htmlspecialchars($email) ?></p>
 
-        <a href="edit-profil.php" class="btn">Edit Profil</a>
+        <a href="edit-profil.php" class="btn-edit-profil">Edit Profil</a>
     </section>
 
     <section class="panel">
