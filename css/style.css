@@ -225,8 +225,7 @@ main {
 .btn-edit-profil:hover,
 .btn-status:hover,
 .btn-edit:hover,
-.btn-hapus:hover,
-.btn-ya:hover{
+.btn-hapus:hover {
     background: transparent;
     color: #162938;
 }
