@@ -119,10 +119,27 @@
         transition: .4s;
     }
     
-    #popupHapus .btn-ya:hover{
+    #popupHapus .btn-ya:hover {
+        background: transparent;
+        color: #c0392b;
+    }
+    
+    #popupHapus .btn-ya:active {
+    transform: scale(0.94);
+    }
+
+    #popupHapus .btn-tidak {
+        background: #14212b;
+        border: 2px solid #14212b;
+        border-radius: 8px;
+        color: #fff;
+        transition: .4s;
+    }
+    #popupHapus .btn-tidak:hover {
     background: transparent;
     color: #162938;
     }
-    #popupHapus .btn-ya:active {
+
+    #popupHapus .btn-tidak:active {
     transform: scale(0.94);
-}
+    }

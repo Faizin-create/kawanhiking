@@ -297,7 +297,7 @@ include 'includes/header.php';
 <dialog id="popupHapus">
     <p>Hapus ulasan ini?</p>
     <form method="dialog">
-        <button value="batal">Batal</button>
+        <button value="batal" class="btn-tidak">Batal</button>
         <button value="ya" class="btn-ya">Hapus</button>
     </form>
 </dialog>
