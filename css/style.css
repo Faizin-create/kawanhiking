@@ -225,7 +225,8 @@ main {
 .btn-edit-profil:hover,
 .btn-status:hover,
 .btn-edit:hover,
-.btn-hapus:hover {
+.btn-hapus:hover,
+.btn-ya:hover{
     background: transparent;
     color: #162938;
 }
@@ -235,7 +236,8 @@ main {
 .btn-edit-profil:active,
 .btn-status:active,
 .btn-edit:active,
-.btn-hapus:active {
+.btn-hapus:active,
+.btn-ya:active {
     transform: scale(0.94);
 }
 .btn:focus-visible,

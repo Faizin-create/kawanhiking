@@ -281,7 +281,7 @@ include 'includes/header.php';
                         <p><?= nl2br(e($u['komentar'])) ?></p>
 
                         <?php if ($sudahLogin && (int) $u['user_id'] === $userId): ?>
-                            <form action="ulasan.php<?= $filter !== '' ? '?gunung=' . e(urlencode($filter)) : '' ?>" method="post" onsubmit="return confirm('Hapus ulasan ini?');">
+                            <form action="ulasan.php<?= $filter !== '' ? '?gunung=' . e(urlencode($filter)) : '' ?>" method="post" class="form-hapus">
                                 <input type="hidden" name="csrf_token" value="<?= e($_SESSION['csrf_ulasan']) ?>">
                                 <input type="hidden" name="aksi" value="hapus">
                                 <input type="hidden" name="id" value="<?= (int) $u['id'] ?>">
@@ -294,5 +294,66 @@ include 'includes/header.php';
         <?php endif; ?>
     </section>
 </main>
+<dialog id="popupHapus">
+    <p>Hapus ulasan ini?</p>
+    <form method="dialog">
+        <button value="batal">Batal</button>
+        <button value="ya" class="btn-ya">Hapus</button>
+    </form>
+</dialog>
 
+<style>
+    #popupHapus {
+        position: fixed;
+        inset: 0;
+        margin: auto; /* posisi di tengah layar */
+        width: 320px;
+        max-width: 90%;
+        height: fit-content;
+        padding: 24px;
+        border: none;
+        border-radius: 16px;
+        background: #fff;
+        color: #14212b;
+        text-align: center;
+    }
+    #popupHapus::backdrop { background: rgba(0, 0, 0, 0.5); }
+    #popupHapus button {
+        margin: 8px 4px 0;
+        padding: 10px 20px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        background: #fff;
+        color: #14212b;
+        cursor: pointer;
+    }
+    #popupHapus .btn-ya {
+        background: #c0392b;
+        border-color: #c0392b;
+        color: #fff;
+    }
+</style>
+
+<script>
+    const popup = document.getElementById('popupHapus');
+    let formDipilih;
+
+    document.querySelectorAll('.form-hapus').forEach(form => {
+        form.addEventListener('submit', event => {
+            if (form.dataset.yakin) return; // sudah dikonfirmasi
+
+            event.preventDefault();
+            formDipilih = form;
+            popup.returnValue = '';
+            popup.showModal();
+        });
+    });
+
+    popup.addEventListener('close', () => {
+        if (popup.returnValue === 'ya') {
+            formDipilih.dataset.yakin = '1';
+            formDipilih.requestSubmit();
+        }
+    });
+</script>
 <?php include 'includes/footer.php'; ?>
