@@ -1,4 +1,5 @@
 <?php
+// Mulai sesi hanya jika belum aktif agar status pengguna tersedia di header.
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
@@ -7,6 +8,7 @@ if (session_status() === PHP_SESSION_NONE) {
 $judul        = $judul ?? "Kawan Hiking";
 $css_tambahan = $css_tambahan ?? [];   // contoh: ['css/auth.css']
 
+// Tentukan menu aktif berdasarkan nama file halaman yang sedang dibuka.
 $halamanAktif = basename(parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH) ?: '');
 $aktif = function ($halaman) use ($halamanAktif) {
     return $halamanAktif === $halaman ? ' class="aktif" aria-current="page"' : '';
@@ -23,6 +25,9 @@ $aktif = function ($halaman) use ($halamanAktif) {
     <?php foreach ($css_tambahan as $css): ?>
         <link rel="stylesheet" href="<?= htmlspecialchars($css) ?>">
     <?php endforeach; ?>
+    <!-- Muat Ionicons agar elemen <ion-icon> pada halaman dapat ditampilkan. -->
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
 </head>
 <body>
 <header>
@@ -40,6 +45,7 @@ $aktif = function ($halaman) use ($halamanAktif) {
         <a href="info-gunung.html"<?php echo $aktif('info-gunung.html'); ?>>Info Gunung</a>
         <a href="tentang.html"<?php echo $aktif('tentang.html'); ?>>Tentang</a>
 
+        <!-- Tampilkan menu sesuai status login pengguna. -->
         <?php if (isset($_SESSION['user_id'])): ?>
             <a href="profil.php"<?php echo $aktif('profil.php'); ?>>Profil</a>
             <a href="logout.php" class="btnlogin-popup">Logout</a>
