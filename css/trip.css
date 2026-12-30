@@ -52,6 +52,15 @@
     background: rgba(255, 255, 255, .3);
     color: #fff;
 }
+.tombol-kartu {
+    display: flex;
+    gap: 10px;
+    margin-top: auto;
+}
+.tombol-kartu .btn {
+    flex: 1;
+    margin-top: 0;
+}
 .harga-ulasan {
     display: flex;
     justify-content: space-between;
