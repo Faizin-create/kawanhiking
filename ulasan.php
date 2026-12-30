@@ -302,38 +302,6 @@ include 'includes/header.php';
     </form>
 </dialog>
 
-<style>
-    #popupHapus {
-        position: fixed;
-        inset: 0;
-        margin: auto; /* posisi di tengah layar */
-        width: 320px;
-        max-width: 90%;
-        height: fit-content;
-        padding: 24px;
-        border: none;
-        border-radius: 16px;
-        background: #fff;
-        color: #14212b;
-        text-align: center;
-    }
-    #popupHapus::backdrop { background: rgba(0, 0, 0, 0.5); }
-    #popupHapus button {
-        margin: 8px 4px 0;
-        padding: 10px 20px;
-        border: 1px solid #ccc;
-        border-radius: 8px;
-        background: #fff;
-        color: #14212b;
-        cursor: pointer;
-    }
-    #popupHapus .btn-ya {
-        background: #c0392b;
-        border-color: #c0392b;
-        color: #fff;
-    }
-</style>
-
 <script>
     const popup = document.getElementById('popupHapus');
     let formDipilih;
