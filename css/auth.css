@@ -1,5 +1,6 @@
 /* ===== AUTENTIKASI: login, registrasi, dan lupa password ===== */
 /* ---------- LAYOUT FORM ---------- */
+/* Menempatkan panel form di tengah area utama secara horizontal dan vertikal. */
 .auth-main {
     display: flex;
     justify-content: center;
@@ -7,6 +8,7 @@
 }
 
 /* Kotak form (sama seperti popup di beranda.html, tapi langsung tampil) */
+/* Membentuk panel transparan dengan tepi membulat, efek blur, dan bayangan. */
 .wrapper {
     position: relative;
     width: 400px;
@@ -22,6 +24,7 @@
     justify-content: center;
     overflow: hidden;
 }
+/* Membuat isi memenuhi panel dengan jarak dalam dan teks putih. */
 .wrapper .form-box {
     width: 100%;
     padding: 40px;
@@ -29,12 +32,14 @@
 }
 
 /* ---------- JUDUL & INPUT FORM ---------- */
+/* Menampilkan judul putih yang besar, rata tengah, dan diberi bayangan. */
 .form-box h2 {
     font-size: 2em;
     color: #fff;
     text-align: center;
     text-shadow: 0 1px 4px rgba(0, 0, 0, .85);
 }
+/* Menjadi wadah input sekaligus acuan posisi label dan ikon di dalamnya. */
 .input-box {
     position: relative;
     width: 100%;
@@ -42,6 +47,7 @@
     border-bottom: 2px solid rgba(255, 255, 255, .85);
     margin: 30px 0;
 }
+/* Meletakkan label di tengah input sebelum label berpindah ke atas. */
 .input-box label {
     position: absolute;
     top: 50%;
@@ -54,6 +60,7 @@
     pointer-events: none;
     transition: .5s;
 }
+/* Membuat input transparan tanpa garis tepi, dengan ruang untuk ikon di kanan. */
 .input-box input {
     width: 100%;
     height: 100%;
@@ -66,6 +73,7 @@
     caret-color: #fff;
     padding: 0 35px 0 5px;
 }
+/* Menempatkan ikon di sisi kanan kolom input dan memberi ukuran serta warna. */
 .input-box .icon {
     position: absolute;
     right: 8px;
@@ -73,12 +81,14 @@
     color: #fff;
     line-height: 57px;
 }
+/* Mengangkat label saat input dipilih atau isinya sudah valid. */
 .input-box input:focus ~ label,
 .input-box input:valid ~ label {
     top: -5px;
 }
 
 /* ---------- OPSI LOGIN & TAUTAN ---------- */
+/* Menyusun opsi ingat saya dan tautan lupa password di sisi berlawanan. */
 .remember-forgot {
     font-size: .9em;
     color: #fff;
@@ -88,19 +98,23 @@
     display: flex;
     justify-content: space-between;
 }
+/* Memberi warna aksen pada checkbox dan jarak dari teksnya. */
 .remember-forgot label input {
     accent-color: #162938;
     margin-right: 3px;
 }
+/* Menampilkan tautan lupa password berwarna putih tanpa garis bawah. */
 .remember-forgot a {
     color: #fff;
     text-decoration: none;
 }
+/* Menambahkan garis bawah pada tautan saat diarahkan. */
 .remember-forgot a:hover {
     text-decoration: underline;
 }
 
 /* ---------- TOMBOL ---------- */
+/* Membuat tombol login selebar panel dengan latar biru dan sudut membulat. */
 .wrapper .btn {
     width: 100%;
     height: 45px;
@@ -113,10 +127,12 @@
     font-weight: 500;
     color: #fff;
 }
+/* Menggelapkan latar tombol saat diarahkan. */
 .wrapper .btn:hover {
     background: #155bb5;
     color: #fff;
 }
+/* Meratakan teks ajakan daftar ke tengah dan memberi jarak dari tombol. */
 .login-register {
     font-size: .9em;
     color: #fff;
@@ -125,16 +141,19 @@
     text-align: center;
     margin: 25px 0 10px;
 }
+/* Membuat tautan daftar putih, tanpa garis bawah, dan lebih tebal. */
 .login-register p a {
     color: #fff;
     text-decoration: none;
     font-weight: 600;
 }
+/* Menambahkan garis bawah pada tautan daftar saat diarahkan. */
 .login-register p a:hover {
     text-decoration: underline;
 }
 
 /* ---------- PESAN STATUS ---------- */
+/* Menampilkan pesan kecil berwarna merah muda dan rata tengah. */
 .pesan {
     font-size: .9em;
     font-weight: 500;
@@ -143,9 +162,11 @@
     color: #ffd1d1;
 }
 
+/* Mengganti warna teks pesan sukses menjadi hijau muda. */
 .pesan.sukses {
     color: #c8f7d1;
 }
+/* Memberi tautan reset password warna biru muda tanpa garis bawah. */
 .pesan.sukses a {
     color: #7dd3fc;
     text-decoration: none;
@@ -153,9 +174,11 @@
 
 /* ---------- RESPONSIF ---------- */
 @media (max-width: 480px) {
+    /* Membuat panel memenuhi lebar layar kecil. */
     .wrapper {
         width: 100%;
     }
+    /* Mengurangi jarak dalam agar isi form tetap lega di layar kecil. */
     .wrapper .form-box {
         padding: 30px 25px;
     }
