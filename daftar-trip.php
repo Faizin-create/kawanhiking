@@ -21,10 +21,10 @@ if (empty($_SESSION['csrf_daftar'])) {
 
 // Pesan dari proses/proses-daftar.php
 $daftar_pesan = [
-    'gagal'       => 'Pendaftaran gagal, silakan coba lagi.',
-    'tidak_valid' => 'Periksa lagi data yang kamu isi.',
-    'penuh'       => 'Sisa kuota (maksimal 6 orang per trip) tidak cukup.',
-    'sudah'       => 'Kamu sudah terdaftar di trip ini. Cek halaman Profil.',
+    'gagal'       => 'Pendaftaran gagal, silakan coba lagi',
+    'tidak_valid' => 'Periksa lagi data yang kamu isi',
+    'penuh'       => 'Sisa kuota penuh(maksimal 6 orang per trip)',
+    'sudah'       => 'Kamu sudah terdaftar di trip ini. Cek halaman Profil',
 ];
 $pesan = $daftar_pesan[$_GET['status'] ?? ''] ?? '';
 $kelas = 'pesan error';
