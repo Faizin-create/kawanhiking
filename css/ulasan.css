@@ -115,9 +115,13 @@
         background: #c0392b;
         border-color: #c0392b;
         color: #fff;
+        transition: .4s;
     }
     
     #popupHapus .btn-ya:hover{
     background: transparent;
     color: #162938;
+    }
+    #popupHapus .btn-ya:active {
+    transform: scale(0.94);
 }
