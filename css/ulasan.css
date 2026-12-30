@@ -115,6 +115,7 @@
         background: #c0392b;
         border-color: #c0392b;
         color: #fff;
+        transition: .4s;
     }
     
     #popupHapus .btn-ya:hover{
