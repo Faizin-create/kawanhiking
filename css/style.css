@@ -74,9 +74,12 @@ header {
     transform-origin: left;
     transform: scaleX(1);
 }
+
 .navigation a.btnlogin-popup {
     width: 130px;
     height: 50px;
+    background-color:#fff;
+    color:#162938;
     border: 2px solid #fff;
     border-radius: 8px;
     display: inline-flex;
@@ -88,8 +91,8 @@ header {
     display: none;
 }
 .navigation a.btnlogin-popup:hover {
-    background: #fff;
-    color: #162938;
+    background: #162938;
+    color: #fff;
 }
 .menu-toggle {
     display: none;
