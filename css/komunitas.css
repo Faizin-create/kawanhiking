@@ -27,7 +27,7 @@
 }
 
 .kolom-filter label {
-    font-size: .9em;
+    font-size: 1em;
     font-weight: 600;
     color: #162938;
     margin-bottom: 4px;
@@ -44,6 +44,12 @@
     font-weight: 500;
     color: #162938;
     padding: 8px 5px;
+}
+
+.kolom-filter select {
+    font-size: 1em;
+    font-weight: 600;
+    padding: 0;
 }
 
 .kolom-filter input:focus,
