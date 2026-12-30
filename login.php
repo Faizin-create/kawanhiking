@@ -19,7 +19,7 @@ $daftar_pesan = [
     'harus_login'   => ['Harap login terlebih dahulu.',             'pesan'],
     'daftar_sukses' => ['Registrasi berhasil, silakan login.',      'pesan sukses'],
     'reset_sukses'  => ['Password berhasil diubah, silakan login.', 'pesan sukses'],
-    'logout'        => ['Kamu sudah logout.',                       'pesan sukses logout'],
+    'logout'        => ['Kamu sudah logout.',                       'pesan sukses'],
 ];
 
 $status = $_GET['status'] ?? '';

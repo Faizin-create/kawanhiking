@@ -1,4 +1,4 @@
-/* ===== style.css : gaya umum (warna, font, navbar, footer, layout) ===== */
+/* ===== GAYA UMUM: fondasi, header, konten, tombol, footer, responsif ===== */
 * {
     margin: 0;
     padding: 0;
@@ -14,7 +14,7 @@ body {
     background-color: #5f7d95;
     color: #162938;
 }
-/* ---------- HEADER ---------- */
+/* ---------- HEADER & NAVIGASI ---------- */
 header {
     position: fixed;
     top: 0;
@@ -62,7 +62,7 @@ header {
     bottom: -6px;
     width: 100%;
     height: 3px;
-    background-color:#E9873A;
+    background-color: #E9873A;
     border-radius: 5px;
     transform-origin: right;
     transform: scaleX(0);
@@ -78,8 +78,8 @@ header {
 .navigation a.btnlogin-popup {
     width: 130px;
     height: 50px;
-    background-color:#fff;
-    color:#162938;
+    background-color: #fff;
+    color: #162938;
     border: 2px solid #fff;
     border-radius: 8px;
     display: inline-flex;
@@ -102,7 +102,7 @@ header {
     font-size: 2em;
     cursor: pointer;
 }
-/* ---------- KONTEN UMUM ---------- */
+/* ---------- KONTEN & PANEL UMUM ---------- */
 main {
     flex: 1;
     width: 100%;
@@ -150,7 +150,7 @@ main {
 .hero p {
     margin: 0 auto 28px;
 }
-/* ---------- TOMBOL ---------- */
+/* ---------- TOMBOL & AKSI ---------- */
 .btn {
     display: inline-block;
     padding: 12px 28px;
@@ -211,7 +211,7 @@ main {
     transition: .4s;
 }
 
-/* tombol status pembayaran */
+/* Tombol status pembayaran */
 .payment-actions {
     display: flex;
     align-items: center;
@@ -223,16 +223,18 @@ main {
 .btn-status {
     align-self: center;
 }
+
 .btn:hover,
 .btn-pembayaran:hover,
 .btn-edit-profil:hover,
 .btn-status:hover,
 .btn-edit:hover,
-.btn-hapus:hover{
+.btn-hapus:hover {
     background: transparent;
     color: #162938;
 }
-/* tombol mengecil saat diklik/tahan */
+
+/* Tombol mengecil saat diklik atau ditahan */
 .btn:active,
 .btn-pembayaran:active,
 .btn-edit-profil:active,
@@ -248,9 +250,8 @@ button:focus-visible {
     outline: 3px solid #4da3ff;
     outline-offset: 3px;
 }
-/* Baris harga dan tautan ulasan di card trip */
 
-/* Baris harga dan tautan ulasan di card trip */
+/* ---------- HARGA & TAUTAN ULASAN ---------- */
 .baris-harga {
     display: flex;
     justify-content: space-between;
@@ -265,12 +266,15 @@ button:focus-visible {
     text-underline-offset: 3px;
     white-space: nowrap;
 }
-.link-ulasan:hover { opacity: .7; }
+.link-ulasan:hover {
+    opacity: .7;
+}
 .link-ulasan:focus-visible {
     outline: 2px solid currentColor;
     outline-offset: 2px;
 }
-/* ---------- GRID & DAFTAR ---------- */
+
+/* ---------- GRID, JUDUL BAGIAN & DAFTAR ---------- */
 .grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));

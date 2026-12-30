@@ -1,4 +1,5 @@
-/* Simpan sebagai css/ulasan.css */
+/* ===== ULASAN: filter, rating, daftar, dan dialog hapus ===== */
+/* ---------- FILTER & RINGKASAN RATING ---------- */
 .filter-ulasan {
     display: flex;
     align-items: center;
@@ -14,7 +15,9 @@
 .ringkasan-rating {
     margin-top: 8px;
 }
-/* Input bintang: urutan DOM 5 -> 1, ditampilkan terbalik agar hover menyorot dari kiri */
+
+/* ---------- INPUT RATING BINTANG ---------- */
+/* Urutan DOM 5 -> 1, ditampilkan terbalik agar hover menyorot dari kiri */
 .input-bintang {
     display: inline-flex;
     flex-direction: row-reverse;
@@ -54,6 +57,8 @@
     opacity: 0.75;
     margin: 8px 0 14px;
 }
+
+/* ---------- DAFTAR ULASAN ---------- */
 .daftar-ulasan {
     list-style: none;
     margin: 0;
@@ -88,58 +93,58 @@
     font: inherit;
     transition: .4s;
 }
-#popupHapus {
-        position: fixed;
-        inset: 0;
-        margin: auto; /* posisi di tengah layar */
-        width: 320px;
-        max-width: 90%;
-        height: fit-content;
-        padding: 24px;
-        border: none;
-        border-radius: 16px;
-        background: #fff;
-        color: #14212b;
-        text-align: center;
-    }
-    #popupHapus::backdrop { background: rgba(0, 0, 0, 0.5); }
-    #popupHapus button {
-        margin: 8px 4px 0;
-        padding: 10px 20px;
-        border: 1px solid #ccc;
-        border-radius: 8px;
-        background: #fff;
-        color: #14212b;
-        cursor: pointer;
-    }
-    #popupHapus .btn-ya {
-        background: #c0392b;
-        border-color: #c0392b;
-        color: #fff;
-        transition: .4s;
-    }
-    
-    #popupHapus .btn-ya:hover {
-        background: transparent;
-        color: #c0392b;
-    }
-    
-    #popupHapus .btn-ya:active {
-    transform: scale(0.94);
-    }
 
-    #popupHapus .btn-tidak {
-        background: #14212b;
-        border: 2px solid #14212b;
-        border-radius: 8px;
-        color: #fff;
-        transition: .4s;
-    }
-    #popupHapus .btn-tidak:hover {
+/* ---------- DIALOG KONFIRMASI HAPUS ---------- */
+#popupHapus {
+    position: fixed;
+    inset: 0;
+    margin: auto; /* posisi di tengah layar */
+    width: 320px;
+    max-width: 90%;
+    height: fit-content;
+    padding: 24px;
+    border: none;
+    border-radius: 16px;
+    background: #fff;
+    color: #14212b;
+    text-align: center;
+}
+#popupHapus::backdrop {
+    background: rgba(0, 0, 0, 0.5);
+}
+#popupHapus button {
+    margin: 8px 4px 0;
+    padding: 10px 20px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background: #fff;
+    color: #14212b;
+    cursor: pointer;
+}
+#popupHapus .btn-ya {
+    background: #c0392b;
+    border-color: #c0392b;
+    color: #fff;
+    transition: .4s;
+}
+#popupHapus .btn-ya:hover {
+    background: transparent;
+    color: #c0392b;
+}
+#popupHapus .btn-ya:active {
+    transform: scale(0.94);
+}
+#popupHapus .btn-tidak {
+    background: #14212b;
+    border: 2px solid #14212b;
+    border-radius: 8px;
+    color: #fff;
+    transition: .4s;
+}
+#popupHapus .btn-tidak:hover {
     background: transparent;
     color: #162938;
-    }
-
-    #popupHapus .btn-tidak:active {
+}
+#popupHapus .btn-tidak:active {
     transform: scale(0.94);
-    }
+}
